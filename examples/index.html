@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Rust-first proteomics quantification toolkit with Rust and pure-Python implementations">
+        <meta name="description" content="A proteomics quantification toolkit with a Rust compute kernel">
       
       
         <meta name="author" content="BigBio Team">
@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
   
@@ -120,9 +120,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
-    
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -371,7 +369,7 @@
   
     
   
-  User Guide (CLI)
+  User Guide
 
         </a>
       </li>
@@ -506,8 +504,6 @@
       
         
           
-        
-      
         
       
         
@@ -672,35 +668,7 @@
   <span class="md-ellipsis">
     
   
-    Rust Wheel
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../maintenance-scope/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Maintenance Scope
+    CLI & Python Interfaces
   
 
     
@@ -1032,8 +1000,6 @@
       
         
       
-        
-      
     
     
     
@@ -1182,34 +1148,6 @@
   
   
     <li class="md-nav__item">
-      <a href="pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Full Pipeline
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="cptac-ucec/" class="md-nav__link">
         
   
@@ -1315,7 +1253,7 @@
   <span class="md-ellipsis">
     
   
-    User Guide (CLI)
+    User Guide
   
 
     
@@ -1337,7 +1275,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    User Guide (CLI)
+    User Guide
   
 
           </label>
@@ -1637,7 +1575,7 @@
   <span class="md-ellipsis">
     
   
-    Analysis Fallbacks
+    QC and Comparison Reports
   
 
     
@@ -1669,8 +1607,6 @@
       
         
           
-        
-      
         
       
         
@@ -1770,34 +1706,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../reference/python-api-package/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Python API (package)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../reference/python-api/" class="md-nav__link">
         
   
@@ -1805,7 +1713,7 @@
   <span class="md-ellipsis">
     
   
-    Python API (wheel)
+    Python API
   
 
     
@@ -1910,7 +1818,7 @@
 <h1 id="examples">Examples<a class="headerlink" href="#examples" title="Anchor link to this section">&para;</a></h1>
 <p>Worked, copy-pasteable examples for each kind of analysis mokume supports. Most
 commands and snippets on these pages run against the small fixtures shipped in
-the repository (<code>python/tests/example/</code>), so you can reproduce them without your
+the repository (<code>rust/tests/example/</code>), so you can reproduce them without your
 own data:</p>
 <ul>
 <li><code>feature_wide.parquet</code> — a 500-feature QPX slice from PXD020192 (10 samples).</li>
@@ -1919,42 +1827,34 @@ own data:</p>
 <li><code>Homo-sapiens-uniprot-reviewed-contaminants-decoy-202210.fasta</code> — a human
   UniProt FASTA used as the piBAQ digestion reference.</li>
 </ul>
-<p>Each page uses the same three tabs you saw in the <a href="../quickstart/">Quick Start</a>:</p>
+<p>Each page uses the same two tabs you saw in the <a href="../quickstart/">Quick Start</a>:</p>
 <ul>
-<li><strong>CLI</strong> — the <code>mokume</code> console command installed by the wheel.</li>
-<li><strong>Python (wheel)</strong> — the thin keyword wrappers exposed by <code>pip install mokume</code>
+<li><strong>CLI</strong> — the <code>mokume</code> console command.</li>
+<li><strong>Python</strong> — the thin keyword wrappers exposed by <code>pip install mokume</code>
   (<code>mokume.features2proteins(...)</code>, <code>mokume.peptides2protein(...)</code>). These call
   the same Rust kernel in-process.</li>
-<li><strong>Python (package)</strong> — the pure-Python <code>mokume-py</code> package (<code>pip install mokume-py</code>),
-  which exposes the object-oriented <code>PipelineConfig</code> / <code>QpxDataset</code> API and
-  <code>mokume.analysis</code>.</li>
 </ul>
-<p>See <a href="../rust-wheel/">Rust Wheel</a> for the full picture of which surface does
-what.</p>
+<p>See <a href="../rust-wheel/">CLI &amp; Python Interfaces</a> for the full picture of which
+surface does what.</p>
 <h2 id="analysis-pages">Analysis pages<a class="headerlink" href="#analysis-pages" title="Anchor link to this section">&para;</a></h2>
 <h3 id="quantification"><a href="quantification/">Quantification</a><a class="headerlink" href="#quantification" title="Anchor link to this section">&para;</a></h3>
 <p>Turn features into a protein matrix with MaxLFQ, DirectLFQ, TopN, Sum, or Median.
-Covers all three surfaces and how the quant method is selected.</p>
+Covers both surfaces and how the quant method is selected.</p>
 <h3 id="differential-expression"><a href="differential-expression/">Differential Expression</a><a class="headerlink" href="#differential-expression" title="Anchor link to this section">&para;</a></h3>
 <p>Test proteins for abundance changes between conditions. Covers the kernel's
-<code>--de-contrast</code> flags, the Python <code>DifferentialExpression</code> class, standalone <code>run_*</code>
-functions, and the separate Mokume Plugin workflow.</p>
+<code>--de-contrast</code> flags, the matrix-level <code>mokume.differential_expression</code> call,
+and the separate Mokume Plugin workflow.</p>
 <h3 id="absolute-expression"><a href="absolute-expression/">Absolute Expression</a><a class="headerlink" href="#absolute-expression" title="Anchor link to this section">&para;</a></h3>
 <p>Estimate per-protein copy numbers and concentrations with piBAQ, TPA, and the
 ProteomicRuler. Explains every computed column
 (<code>PiBAQ</code>, <code>PiBAQNorm</code>, <code>TPA</code>, <code>CopyNumber</code>, <code>EvidenceLevel</code>, ...).</p>
-<h3 id="full-pipeline"><a href="pipeline/">Full Pipeline</a><a class="headerlink" href="#full-pipeline" title="Anchor link to this section">&para;</a></h3>
-<p>Wire quantification, normalization, imputation, batch correction, IRS, and DE
-into one <code>PipelineConfig</code> and run it through <code>run_pipeline</code> /
-<code>QuantificationPipeline.run_dataset</code>. Shows the <code>QpxDataset</code> result API and how
-to choose between the separate Python and Rust distributions.</p>
 <h3 id="cptac-ucec-total-proteome"><a href="cptac-ucec/">CPTAC UCEC total proteome</a><a class="headerlink" href="#cptac-ucec-total-proteome" title="Anchor link to this section">&para;</a></h3>
 <p>Run a full PDC000125 analysis on 4.13 million QPX feature rows: construct an
 API-validated SDRF, quantify TMT reporter abundance, apply global-median and IRS
 normalization with condition-wise coverage filtering, run limma, and reproduce
 the three six-panel README composites.</p>
 <h3 id="pxd030304-cancer-cell-line-atlas"><a href="pxd030304-cell-lines/">PXD030304 cancer cell-line atlas</a><a class="headerlink" href="#pxd030304-cancer-cell-line-atlas" title="Anchor link to this section">&para;</a></h3>
-<p>Run native Rust DirectLFQ on 178.45 million DIA-NN QPX feature rows from 949
+<p>Run native Rust DirectLFQ on 228.72 million DIA-NN QPX feature rows from 949
 cell lines, then reproduce the README overview and tissue-biology composites
 from the written matrix.</p>
 
@@ -2095,10 +1995,10 @@ from the written matrix.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

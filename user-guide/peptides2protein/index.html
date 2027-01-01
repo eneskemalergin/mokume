@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Rust-first proteomics quantification toolkit with Rust and pure-Python implementations">
+        <meta name="description" content="A proteomics quantification toolkit with a Rust compute kernel">
       
       
         <meta name="author" content="BigBio Team">
@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
   
@@ -120,9 +120,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -371,7 +369,7 @@
   
     
   
-  User Guide (CLI)
+  User Guide
 
         </a>
       </li>
@@ -506,8 +504,6 @@
       
         
           
-        
-      
         
       
         
@@ -672,35 +668,7 @@
   <span class="md-ellipsis">
     
   
-    Rust Wheel
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../maintenance-scope/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Maintenance Scope
+    CLI & Python Interfaces
   
 
     
@@ -1030,8 +998,6 @@
       
         
       
-        
-      
     
     
     
@@ -1179,34 +1145,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../examples/pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Full Pipeline
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../examples/cptac-ucec/" class="md-nav__link">
         
   
@@ -1315,7 +1253,7 @@
   <span class="md-ellipsis">
     
   
-    User Guide (CLI)
+    User Guide
   
 
     
@@ -1337,7 +1275,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    User Guide (CLI)
+    User Guide
   
 
           </label>
@@ -1778,7 +1716,7 @@
   <span class="md-ellipsis">
     
   
-    Analysis Fallbacks
+    QC and Comparison Reports
   
 
     
@@ -1810,8 +1748,6 @@
       
         
           
-        
-      
         
       
         
@@ -1911,34 +1847,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../reference/python-api-package/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Python API (package)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../reference/python-api/" class="md-nav__link">
         
   
@@ -1946,7 +1854,7 @@
   <span class="md-ellipsis">
     
   
-    Python API (wheel)
+    Python API
   
 
     
@@ -2051,7 +1959,7 @@
 <h1 id="peptides2protein-protein-quantification">peptides2protein: Protein Quantification<a class="headerlink" href="#peptides2protein-protein-quantification" title="Anchor link to this section">&para;</a></h1>
 <p>The <code>peptides2protein</code> command quantifies proteins from normalized peptide data. It supports multiple quantification methods and is the second step of the two-step pipeline.</p>
 <h2 id="basic-usage">Basic Usage<a class="headerlink" href="#basic-usage" title="Anchor link to this section">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">CLI</label><label for="__tabbed_1_2">Python (wheel)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">CLI</label><label for="__tabbed_1_2">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># piBAQ (default, requires FASTA)</span>
@@ -2073,8 +1981,8 @@
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<p>The wheel wrapper validates documented keyword arguments, maps them to the
-command's exact CLI flags, and runs the same kernel in-process:</p>
+<p>The Python wrapper validates documented keyword arguments, maps them to the
+command's exact CLI flags, and runs the same Rust kernel in-process:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">mokume</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># piBAQ (requires FASTA)</span>
@@ -2180,13 +2088,18 @@ the native table has been produced; the path itself enables rendering.</p>
 </span></code></pre></div>
 <p>N is spelled in the method name, so any N works the same way and there is no
 companion option to keep in sync.</p>
+<p><code>--weight-column</code> names a column of per-row weights in (0, 1]. Each protein and
+sample then takes its N rows by weight, highest first, and by intensity within
+a weight; for example, a lower weight for rows that match-between-runs
+transferred makes top3 take identified peptides first.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">mokume</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">mokume</span><span class="o">.</span><span class="n">peptides2protein</span><span class="p">(</span><span class="n">quant_method</span><span class="o">=</span><span class="s2">"top3"</span><span class="p">,</span> <span class="n">peptides</span><span class="o">=</span><span class="s2">"peptides.csv"</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">"out.tsv"</span><span class="p">)</span>
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">mokume</span><span class="o">.</span><span class="n">peptides2protein</span><span class="p">(</span><span class="n">quant_method</span><span class="o">=</span><span class="s2">"top5"</span><span class="p">,</span> <span class="n">peptides</span><span class="o">=</span><span class="s2">"peptides.csv"</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">"out.tsv"</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="maxlfq">MaxLFQ<a class="headerlink" href="#maxlfq" title="Anchor link to this section">&para;</a></h3>
-<p>Delayed normalization with pairwise peptide ratios. <code>maxlfq</code> rolls the peptide matrix up with the native Rust DirectLFQ estimator (delegating to it with <code>min_nonan = 2</code>).</p>
+<p>Maximal peptide ratio extraction (Cox et al., 2014): the log ratio of each sample pair is the median log ratio of the peptide species both samples share (at least <code>--maxlfq-min-ratio-count</code>, default 2), and the protein profile is the least-squares fit to all pair ratios. Pass normalized intensities; this command does not normalize. Samples without a supported pair ratio are missing from the output.</p>
+<p>With <code>--weight-column</code>, the log ratio of each shared species is weighted by the product of its two rows' weights and the pair ratio is the weighted median (the midpoint when half the total weight falls exactly between two ratios). Equal weights reproduce the unweighted result exactly; the summed-intensity ratio that <code>--stabilize</code> blends in stays unweighted.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>mokume<span class="w"> </span>quantify<span class="w"> </span>peptides2protein<span class="w"> </span>--quant-method<span class="w"> </span>maxlfq<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span>--threads<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span>-p<span class="w"> </span>peptides.csv<span class="w"> </span><span class="se">\</span>
@@ -2296,6 +2209,11 @@ companion option to keep in sync.</p>
 <td>Positive worker count for MaxLFQ and DirectLFQ</td>
 </tr>
 <tr>
+<td><code>--weight-column</code></td>
+<td>none</td>
+<td>Column of per-row weights in (0, 1] for MaxLFQ pair medians and <code>top&lt;N&gt;</code> selection</td>
+</tr>
+<tr>
 <td><code>--directlfq-min-nonan</code></td>
 <td>1</td>
 <td>Min non-NaN values (DirectLFQ)</td>
@@ -2324,8 +2242,8 @@ companion option to keep in sync.</p>
 </table>
 <p>Method-specific options are rejected for other methods instead of being
 accepted and ignored. For example, <code>--threads</code> applies only to LFQ methods,
-<code>--directlfq-min-nonan</code> only to DirectLFQ, and FASTA/digestion/family/QC options only to
-piBAQ. <code>--ploidy</code>, <code>--organism</code>, and <code>--cpc</code> require <code>--ruler</code>, and invalid or
+<code>--directlfq-min-nonan</code> only to DirectLFQ, <code>--weight-column</code> only to MaxLFQ and
+<code>top&lt;N&gt;</code>, and FASTA/digestion/family/QC options only to piBAQ. <code>--ploidy</code>, <code>--organism</code>, and <code>--cpc</code> require <code>--ruler</code>, and invalid or
 non-positive values are rejected.</p>
 
 
@@ -2465,10 +2383,10 @@ non-positive values are rejected.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
